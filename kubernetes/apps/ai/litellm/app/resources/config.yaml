@@ -27,6 +27,10 @@ model_list:
     model_info:
       mode: chat
 
+  # --- OpenRouter (ersetzt opencode-go, Abo gekündigt) ---
+  # Die Alias-Namen (opencode-go/*) bleiben erhalten, damit Hermes unverändert bleibt.
+  # Billing via OpenRouter statt Flatrate: Modelle bewusst nach Nutzung/Funktion wählen.
+
   - model_name: opencode-go/kimi-k3.1-pro
     model_info:
       max_input_tokens: 1048576
@@ -35,12 +39,8 @@ model_list:
       supports_prompt_caching: true
       supports_vision: true
     litellm_params:
-      model: moonshot/kimi-k3.1-pro
-      api_base: https://opencode.ai/zen/go/v1
-      api_key: os.environ/OPENCODE_GO_API_KEY
-      drop_params: true
-      extra_headers:
-        x-opencode-session: litellm-kimi-k3.1-pro
+      model: openrouter/moonshotai/kimi-k3.1-pro
+      api_key: os.environ/OPENROUTER_API_KEY
 
   - model_name: opencode-go/kimi-k2.7-code
     model_info:
@@ -50,12 +50,8 @@ model_list:
       supports_prompt_caching: true
       supports_vision: true
     litellm_params:
-      model: openai/kimi-k2.7-code
-      api_base: https://opencode.ai/zen/go/v1
-      api_key: os.environ/OPENCODE_GO_API_KEY
-      drop_params: true
-      extra_headers:
-        x-opencode-session: litellm-kimi-k2.7-code
+      model: openrouter/moonshotai/kimi-k2.7-code
+      api_key: os.environ/OPENROUTER_API_KEY
 
   - model_name: opencode-go/gpt-6-luna
     model_info:
@@ -66,26 +62,20 @@ model_list:
       supports_prompt_caching: true
       supports_vision: true
     litellm_params:
-      model: openai/gpt-6-luna
-      api_base: https://opencode.ai/zen/go/v1
-      api_key: os.environ/OPENCODE_GO_API_KEY
-      drop_params: true
-      extra_headers:
-        x-opencode-session: litellm-gpt-6-luna
+      model: openrouter/openai/gpt-6-luna
+      api_key: os.environ/OPENROUTER_API_KEY
 
   - model_name: opencode-go/glm-5.2
+    # Günstigere Variante: glm-5.3-flash statt glm-5.2 (Output ~70x billiger, Vision bleibt)
     model_info:
       max_input_tokens: 1000000
       max_output_tokens: 131072
       supports_function_calling: true
       supports_prompt_caching: true
+      supports_vision: true
     litellm_params:
-      model: openai/glm-5.2
-      api_base: https://opencode.ai/zen/go/v1
-      api_key: os.environ/OPENCODE_GO_API_KEY
-      drop_params: true
-      extra_headers:
-        x-opencode-session: litellm-glm-5.2
+      model: openrouter/z-ai/glm-5.3-flash
+      api_key: os.environ/OPENROUTER_API_KEY
 
   - model_name: opencode-go/qwen3.7-plus
     model_info:
@@ -94,12 +84,8 @@ model_list:
       supports_function_calling: true
       supports_prompt_caching: true
     litellm_params:
-      model: dashscope/qwen3.7-plus
-      api_base: https://opencode.ai/zen/go/v1
-      api_key: os.environ/OPENCODE_GO_API_KEY
-      drop_params: true
-      extra_headers:
-        x-opencode-session: litellm-qwen3.7-plus
+      model: openrouter/qwen/qwen3.7-plus
+      api_key: os.environ/OPENROUTER_API_KEY
 
   - model_name: opencode-go/qwen3.8-max
     model_info:
@@ -108,12 +94,8 @@ model_list:
       supports_function_calling: true
       supports_prompt_caching: true
     litellm_params:
-      model: dashscope/qwen3.8-max
-      api_base: https://opencode.ai/zen/go/v1
-      api_key: os.environ/OPENCODE_GO_API_KEY
-      drop_params: true
-      extra_headers:
-        x-opencode-session: litellm-qwen3.8-max
+      model: openrouter/qwen/qwen3.8-max-0902
+      api_key: os.environ/OPENROUTER_API_KEY
 
   - model_name: opencode-go/qwen3.8-flash
     model_info:
@@ -122,12 +104,8 @@ model_list:
       supports_function_calling: true
       supports_prompt_caching: true
     litellm_params:
-      model: dashscope/qwen3.8-flash
-      api_base: https://opencode.ai/zen/go/v1
-      api_key: os.environ/OPENCODE_GO_API_KEY
-      drop_params: true
-      extra_headers:
-        x-opencode-session: litellm-qwen3.8-flash
+      model: openrouter/qwen/qwen3.8-flash
+      api_key: os.environ/OPENROUTER_API_KEY
 
   - model_name: opencode-go/deepseek-v4.1-flash
     model_info:
@@ -136,12 +114,8 @@ model_list:
       supports_function_calling: true
       supports_prompt_caching: true
     litellm_params:
-      model: openai/deepseek-v4.1-flash
-      api_base: https://opencode.ai/zen/go/v1
-      api_key: os.environ/OPENCODE_GO_API_KEY
-      drop_params: true
-      extra_headers:
-        x-opencode-session: litellm-deepseek-v4.1-flash
+      model: openrouter/deepseek/deepseek-v4.1-flash
+      api_key: os.environ/OPENROUTER_API_KEY
 
   - model_name: opencode-go/deepseek-v4-pro
     model_info:
@@ -150,31 +124,21 @@ model_list:
       supports_function_calling: true
       supports_prompt_caching: true
     litellm_params:
-      model: openai/deepseek-v4-pro
-      api_base: https://opencode.ai/zen/go/v1
-      api_key: os.environ/OPENCODE_GO_API_KEY
-      drop_params: true
-      extra_headers:
-        x-opencode-session: litellm-deepseek-v4-pro
+      model: openrouter/deepseek/deepseek-v4-pro
+      api_key: os.environ/OPENROUTER_API_KEY
 
   - model_name: opencode-go/minimax-m3
+    # Günstigere Variante: minimax-m3.1-flash statt minimax-m3 (Vision bleibt, ~3x billiger)
     model_info:
       mode: chat
-      input_cost_per_token: 0.0000003000
-      cache_creation_input_token_cost: 0.0000003000
-      cache_read_input_token_cost: 0.0000000600
-      output_cost_per_token: 0.0000012000
       max_input_tokens: 1000000
       max_output_tokens: 131072
       supports_function_calling: true
       supports_prompt_caching: true
       supports_vision: true
     litellm_params:
-      model: anthropic/minimax-m3
-      api_base: https://opencode.ai/zen/go
-      api_key: os.environ/OPENCODE_GO_API_KEY
-      extra_headers:
-        x-opencode-session: litellm-minimax-m3
+      model: openrouter/minimax/minimax-m3.1-flash
+      api_key: os.environ/OPENROUTER_API_KEY
 
   - model_name: opencode-go/mimo-v2.6-pro
     model_info:
@@ -184,12 +148,8 @@ model_list:
       supports_prompt_caching: true
       supports_vision: true
     litellm_params:
-      model: openai/mimo-v2.6-pro
-      api_base: https://opencode.ai/zen/go/v1
-      api_key: os.environ/OPENCODE_GO_API_KEY
-      drop_params: true
-      extra_headers:
-        x-opencode-session: litellm-mimo-v2.6-pro
+      model: openrouter/xiaomi/mimo-v2.6-pro
+      api_key: os.environ/OPENROUTER_API_KEY
 
   # Local speech-to-text (speaches, faster-whisper on CPU, multilingual de+en). The alias
   # deliberately avoids the Groq model names: Hermes rewrites `whisper-large-v3*` to whisper-1
@@ -226,12 +186,9 @@ litellm_settings:
   num_retries: 2
   retry_after: 5
   set_verbose: false
-  model_group_settings:
-    forward_client_headers_to_llm_api:
-      - "opencode-go/*"
 
 environment:
-  - OPENCODE_GO_API_KEY
+  - OPENROUTER_API_KEY
   - GOOGLE_API_KEY
   - GROQ_API_KEY
   - REDIS_HOST

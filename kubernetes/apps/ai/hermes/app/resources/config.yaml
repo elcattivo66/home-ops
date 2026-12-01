@@ -9,18 +9,10 @@ custom_providers:
         context_length: 1000000
       opencode-go/deepseek-v4.1-flash:
         context_length: 1000000
-      opencode-go/deepseek-v4-pro:
-        context_length: 1000000
       opencode-go/qwen3.7-plus:
         context_length: 991808
-      opencode-go/qwen3.8-max:
-        context_length: 1000000
       opencode-go/qwen3.8-flash:
         context_length: 1000000
-      opencode-go/kimi-k3.1-pro:
-        context_length: 1048576
-      opencode-go/kimi-k2.7-code:
-        context_length: 262128
       opencode-go/mimo-v2.6-pro:
         context_length: 1048576
       opencode-go/gpt-6-luna:
@@ -54,17 +46,8 @@ model_aliases:
   mimo:
     model: opencode-go/mimo-v2.6-pro
     provider: custom:kubernetes
-  kimi:
-    model: opencode-go/kimi-k3.1-pro
-    provider: custom:kubernetes
   luna:
     model: opencode-go/gpt-6-luna
-    provider: custom:kubernetes
-  deepseek-pro:
-    model: opencode-go/deepseek-v4-pro
-    provider: custom:kubernetes
-  qwen-max:
-    model: opencode-go/qwen3.8-max
     provider: custom:kubernetes
   qwen-flash:
     model: opencode-go/qwen3.8-flash
@@ -85,11 +68,7 @@ fallback_providers:
   - provider: custom:kubernetes
     model: opencode-go/deepseek-v4.1-flash
   - provider: custom:kubernetes
-    model: opencode-go/kimi-k3.1-pro
-  - provider: custom:kubernetes
     model: opencode-go/glm-5.2
-  - provider: custom:kubernetes
-    model: opencode-go/deepseek-v4-pro
   - provider: custom:kubernetes
     model: gemini-flash
   - provider: custom:kubernetes
