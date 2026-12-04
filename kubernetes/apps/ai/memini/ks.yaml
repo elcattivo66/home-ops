@@ -26,7 +26,7 @@ spec:
       DB_EXTENSIONS: |
         [
           { name: vector },
-          { name: vchord, version: "1.3.0" }
+          { name: vchord, version: "1.5.0" }
         ]
       DB_NAME: memini
       DB_USER: memini
