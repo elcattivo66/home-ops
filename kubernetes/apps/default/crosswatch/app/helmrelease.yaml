@@ -27,7 +27,7 @@ spec:
               TZ: ${TZ}
             image:
               repository: ghcr.io/cenodude/crosswatch
-              tag: 0.16.0@sha256:61f9d661d71ca3999c8622ba249310e1895c52b26115c358c6a7e199ca064947
+              tag: 0.16.1@sha256:7615764f339211407281ce66b4bba2152336fb46c79e02834a9fe4e6fa084075
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
