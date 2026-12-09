@@ -47,14 +47,14 @@ spec:
               DATABASE_PASSWORD:
                 valueFrom:
                   secretKeyRef:
-                    name: miru-postgres
-                    key: password
+                    name: miru-secret
+                    key: DATABASE_PASSWORD
               DATABASE_URL: jdbc:postgresql://postgres-rw.databases.svc.cluster.local:5432/miru
               DATABASE_USER:
                 valueFrom:
                   secretKeyRef:
-                    name: miru-postgres
-                    key: username
+                    name: miru-secret
+                    key: DATABASE_USER
               DB_ENGINE: postgres
               LEADER_ELECTION_ENABLED: "true"
               MEDIA_SERVER_PLEX_NAME: Plex
