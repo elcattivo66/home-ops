@@ -1,0 +1,173 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app miru
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: miru
+  interval: 1h
+  dependsOn:
+    - name: cloudnative-pg-cluster
+      namespace: databases
+    - name: external-secrets-stores
+      namespace: external-secrets
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+    controllers:
+      miru:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        strategy: RollingUpdate
+        containers:
+          app:
+            image:
+              repository: ghcr.io/hononeko/miru
+              tag: 2.2.1@sha256:32cca428a9671a0b5ba27e90ad9cd00de49a869335a046ab2f85fa0efe2abd60
+            env:
+              ARTWORK_CACHE_DISK_MAX_MB: "0"
+              AUTH_MODE: oidc
+              AUTH_SESSION_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: miru-secret
+                    key: AUTH_SESSION_SECRET
+              DATABASE_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: miru-postgres
+                    key: password
+              DATABASE_URL: jdbc:postgresql://postgres-rw.databases.svc.cluster.local:5432/miru
+              DATABASE_USER:
+                valueFrom:
+                  secretKeyRef:
+                    name: miru-postgres
+                    key: username
+              DB_ENGINE: postgres
+              LEADER_ELECTION_ENABLED: "true"
+              MEDIA_SERVER_PLEX_NAME: Plex
+              MEDIA_SERVER_PLEX_TOKEN:
+                valueFrom:
+                  secretKeyRef:
+                    name: miru-secret
+                    key: MEDIA_SERVER_PLEX_TOKEN
+              MEDIA_SERVER_PLEX_TYPE: plex
+              MEDIA_SERVER_PLEX_URL: http://plex.default.svc.cluster.local:32400
+              MEDIA_SERVER_SILO_NAME: Silo
+              MEDIA_SERVER_SILO_TOKEN:
+                valueFrom:
+                  secretKeyRef:
+                    name: miru-secret
+                    key: MEDIA_SERVER_SILO_TOKEN
+              MEDIA_SERVER_SILO_TYPE: silo
+              MEDIA_SERVER_SILO_URL: http://silo.default.svc.cluster.local:8080
+              METRICS_ENABLED: "true"
+              MIRU_ENCRYPTION_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: miru-secret
+                    key: MIRU_ENCRYPTION_KEY
+              MIRU_TRUST_PROXY_HEADERS: "true"
+              OIDC_ADMIN_GROUPS: admin
+              OIDC_CLIENT_ID: miru
+              OIDC_CLIENT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: miru-secret
+                    key: OIDC_CLIENT_SECRET
+              OIDC_ISSUER_URL: https://authelia.${SECRET_DOMAIN}
+              OIDC_REDIRECT_URI: https://miru.${SECRET_DOMAIN}/api/v1/auth/oidc/callback
+              OIDC_USER_GROUPS: people
+              TZ: ${TZ}
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  failureThreshold: 3
+                  httpGet:
+                    path: /healthz
+                    port: 8080
+                  initialDelaySeconds: 5
+                  periodSeconds: 10
+                  timeoutSeconds: 3
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  failureThreshold: 3
+                  httpGet:
+                    path: /readyz
+                    port: 8080
+                  periodSeconds: 2
+                  timeoutSeconds: 2
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  failureThreshold: 60
+                  httpGet:
+                    path: /healthz
+                    port: 8080
+                  periodSeconds: 1
+                  timeoutSeconds: 2
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
+              limits:
+                memory: 1Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop: ["ALL"]
+              readOnlyRootFilesystem: true
+    persistence:
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
+    route:
+      app:
+        hostnames:
+          - miru.${SECRET_DOMAIN}
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: 8080
+            timeouts:
+              backendRequest: 3600s
+    service:
+      app:
+        controller: miru
+        ports:
+          http:
+            port: 8080
+          metrics:
+            port: 9090
+    serviceMonitor:
+      app:
+        serviceName: miru
+        endpoints:
+          - port: metrics
