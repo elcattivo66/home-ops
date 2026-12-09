@@ -73,8 +73,6 @@ spec:
   dependsOn:
     - name: plex
       namespace: default
-    - name: tautulli
-      namespace: default
     - name: radarr
       namespace: default
     - name: sonarr
