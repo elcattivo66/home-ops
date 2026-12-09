@@ -87,6 +87,7 @@ spec:
                   secretKeyRef:
                     name: miru-secret
                     key: OIDC_CLIENT_SECRET
+              OIDC_ENABLED: "true"
               OIDC_ISSUER_URL: https://authelia.${SECRET_DOMAIN}
               OIDC_REDIRECT_URI: https://miru.${SECRET_DOMAIN}/api/v1/auth/oidc/callback
               OIDC_USER_GROUPS: people
