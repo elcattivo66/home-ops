@@ -9,11 +9,6 @@ spec:
     kind: OCIRepository
     name: miru
   interval: 1h
-  dependsOn:
-    - name: cloudnative-pg-cluster
-      namespace: databases
-    - name: external-secrets-stores
-      namespace: external-secrets
   install:
     remediation:
       retries: -1
