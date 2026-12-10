@@ -1,5 +1,16 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  customManagers: [
+    {
+      description: "Talos kubelet image pin must track the Kubernetes version (same dependency as the tuppr KubernetesUpgrade and topf.yaml kubernetesVersion)",
+      customType: "regex",
+      managerFilePatterns: ["/03-kubelet\\.ya?ml$/"],
+      matchStrings: [
+        "image:\\s+(?<depName>ghcr\\.io/siderolabs/kubelet):(?<currentValue>\\S+)",
+      ],
+      datasourceTemplate: "docker",
+    },
+  ],
   packageRules: [
     {
       description: "Override Helmfile Dependency Name",
