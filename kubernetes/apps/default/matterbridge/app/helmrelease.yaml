@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: docker.io/luligu/matterbridge
-              tag: 3.11.6@sha256:73ce1dc2ec8b1263ac694dba691d4421c927ac53e02a1dfa55ff469e14b553da
+              tag: 3.11.7@sha256:af4509ae66f3a154759ea2a860d6c0904a03ecca9a7539781d7000ac928b2029
             env:
               TZ: ${TZ}
             securityContext:
