@@ -57,14 +57,6 @@ spec:
                     key: DATABASE_USER
               DB_ENGINE: postgres
               LEADER_ELECTION_ENABLED: "true"
-              MEDIA_SERVER_PLEX_NAME: Plex
-              MEDIA_SERVER_PLEX_TOKEN:
-                valueFrom:
-                  secretKeyRef:
-                    name: miru-secret
-                    key: MEDIA_SERVER_PLEX_TOKEN
-              MEDIA_SERVER_PLEX_TYPE: plex
-              MEDIA_SERVER_PLEX_URL: http://plex.default.svc.cluster.local:32400
               MEDIA_SERVER_SILO_NAME: Silo
               MEDIA_SERVER_SILO_TOKEN:
                 valueFrom:
