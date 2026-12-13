@@ -130,9 +130,6 @@ terminal:
   cwd: /opt/data/workspace
   timeout: 180
   persistent_shell: true
-  env_passthrough:
-    - PLEX_TOKEN
-    - PLEX_URL
 
 compression:
   enabled: true
