@@ -63,7 +63,7 @@ spec:
           gotenburg:
             image:
               repository: gotenberg/gotenberg
-              tag: 9.14.0
+              tag: 9.15.0
             args:
               - gotenberg
               - --chromium-disable-javascript=true
