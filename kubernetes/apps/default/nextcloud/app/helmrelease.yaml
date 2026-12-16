@@ -25,7 +25,7 @@ spec:
     image:
       registry: docker.io
       repository: library/nextcloud
-      tag: 35.0.4-fpm-alpine@sha256:e63a91d5cbde66e912dde0944d271833d20fc077092ace0e12789caf53a1cbca
+      tag: 35.0.4-fpm-alpine@sha256:849f61a66603910ad7b68cb868ebd7856eaaf25b42e635810b4bddf5b79bf46b
     nextcloud:
       host: cloud.${SECRET_DOMAIN}
       datadir: /var/www/data
