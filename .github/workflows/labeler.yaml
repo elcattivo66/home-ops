@@ -4,7 +4,10 @@ name: Labeler
 
 on:
   workflow_dispatch:
-  pull_request_target:
+  # pull_request_target is blocked by GitHub's default event policy in public repos
+  # (enforced 2026-12-02). The job only acts on same-repo PRs (if: head.repo.full_name ==
+  # github.repository) and labels via an app token, not GITHUB_TOKEN, so pull_request is equivalent here.
+  pull_request:
     branches: ["main"]
 
 jobs:
