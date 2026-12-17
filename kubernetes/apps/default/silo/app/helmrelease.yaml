@@ -43,7 +43,7 @@ spec:
           app:
             image:
               repository: ghcr.io/silo-server/silo-server
-              tag: build-3533@sha256:c18580f7019fdf04831958c70f47ee4b331c7a12aa2aff19ae9f5bdf1a9238f6
+              tag: build-3539@sha256:4c6516b560b3f31dcf78e10238d7514e28a2d0fdd3767efae9780e78a7559c48
             # Skip the s6 /init entrypoint; this runs the Silo binary directly
             command: ["silo"]
             env:
