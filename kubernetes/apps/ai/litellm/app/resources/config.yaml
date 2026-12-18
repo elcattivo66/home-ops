@@ -151,6 +151,19 @@ model_list:
       model: openrouter/xiaomi/mimo-v2.6-pro
       api_key: os.environ/OPENROUTER_API_KEY
 
+  # OpenRouter catalog (mistralai/mistral-5-flash): 1M ctx, max_completion_tokens 262144,
+  # text+image in, reasoning mandatory with the wire knob low/high/max (default high).
+  - model_name: opencode-go/mistral-5-flash
+    model_info:
+      max_input_tokens: 1048576
+      max_output_tokens: 262144
+      supports_function_calling: true
+      supports_prompt_caching: true
+      supports_vision: true
+    litellm_params:
+      model: openrouter/mistralai/mistral-5-flash
+      api_key: os.environ/OPENROUTER_API_KEY
+
   # Local speech-to-text (speaches, faster-whisper on CPU, multilingual de+en). The alias
   # deliberately avoids the Groq model names: Hermes rewrites `whisper-large-v3*` to whisper-1
   # on its OpenAI path.

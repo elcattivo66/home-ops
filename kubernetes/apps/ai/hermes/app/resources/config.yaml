@@ -15,6 +15,8 @@ custom_providers:
         context_length: 1000000
       opencode-go/mimo-v2.6-pro:
         context_length: 1048576
+      opencode-go/mistral-5-flash:
+        context_length: 1048576
       opencode-go/gpt-6-luna:
         context_length: 1050000
       gemini-flash:
@@ -48,6 +50,9 @@ model_aliases:
     provider: custom:kubernetes
   luna:
     model: opencode-go/gpt-6-luna
+    provider: custom:kubernetes
+  mistral:
+    model: opencode-go/mistral-5-flash
     provider: custom:kubernetes
   qwen-flash:
     model: opencode-go/qwen3.8-flash
