@@ -35,7 +35,7 @@ spec:
           app:
             image:
               repository: ghcr.io/hononeko/miru
-              tag: 2.7.0@sha256:ab177161f79c6159df39058508871c6028bd9fd7c1e7a6c6110b6881f9c8ddc8
+              tag: 2.8.0@sha256:76ffb491b4084923fd79cfb1dde4f9bcaa9ea9766908fc69bb11df4cb2223a60
             env:
               ARTWORK_CACHE_DISK_MAX_MB: "0"
               AUTH_MODE: oidc
