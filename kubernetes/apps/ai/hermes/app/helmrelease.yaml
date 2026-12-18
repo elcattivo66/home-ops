@@ -84,6 +84,18 @@ spec:
               # readable (existing sibling namespaces are otherwise isolated).
               MEMINI_NAMESPACE: data
               MEMINI_HOME: home-ops
+              # Recall shaping (read by the plugin from the env; plugin defaults
+              # are limit 3, no score floor, uncapped tokens).
+              # No score floor on purpose: measured against this store, a
+              # topically unrelated query scores 0.62-0.89 while a real match
+              # scores ~0.70, so a floor would drop good hits, not bad ones.
+              MEMINI_RECALL_LIMIT: "3"
+              MEMINI_INJECT_RECALL_MAX_TOK: "1200"
+              MEMINI_INJECT_LABELS: tier,confidence,age
+              # Capture: most of the store is raw turn dumps (p50 ~2.2k chars).
+              # Trim the assistant side (server default ~3000) so store growth
+              # stays reviewable.
+              MEMINI_CAPTURE_ASSISTANT_MAX_CHARS: "600"
               SEARXNG_URL: http://searxng.ai.svc.cluster.local:8080
               TERM: xterm-256color
               HERMES_DASHBOARD_OIDC_ISSUER: https://authelia.${SECRET_DOMAIN}
