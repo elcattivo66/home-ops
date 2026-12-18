@@ -172,6 +172,12 @@ web:
   # search-only, so web_extract returned a typed error until this was set.
   extract_backend: exa
 
+webapp:
+  enabled: true
+  host: 0.0.0.0
+  port: 9119
+  public_url: ${HERMES_DASHBOARD_PUBLIC_URL}
+
 platform_toolsets:
   cli:
     - hermes-cli
