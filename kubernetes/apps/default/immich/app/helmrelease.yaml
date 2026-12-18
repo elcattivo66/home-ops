@@ -20,7 +20,7 @@ spec:
     controllers:
       server:
         replicas: 2
-        strategy: RollingUpdate
+        strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
@@ -125,6 +125,12 @@ spec:
         existingClaim: immich-machine-learning-cache
         advancedMounts:
           machine-learning:
+            app:
+              - path: /cache
+      server-cache:
+        type: emptyDir
+        advancedMounts:
+          server:
             app:
               - path: /cache
       cache:
