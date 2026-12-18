@@ -163,6 +163,9 @@ privacy:
 
 web:
   search_backend: searxng
+  # Extract backend is keyless (Exa free tier, no API key). SearXNG alone is
+  # search-only, so web_extract returned a typed error until this was set.
+  extract_backend: exa
 
 platform_toolsets:
   cli:
@@ -204,3 +207,15 @@ moa:
 mcp_servers:
   homelab:
     url: http://vmcp-mcp-gateway-internal.ai.svc.cluster.local:4483/mcp
+
+# Default plugins this home has already received once. Hermes' default-plugin
+# installer skips every recorded name, which is what makes a deliberate removal
+# stick (hermes_cli/default_plugins.py: recorded entries are never pending).
+# The initContainer copies this ConfigMap over /opt/data/config.yaml on every
+# pod start, so without these keys the marker written at runtime is wiped and
+# google, qqbot and weixin get reinstalled on the next rollout.
+_default_plugins_installed:
+  - google
+  - hermes-mobile-app-connector
+  - qqbot
+  - weixin
