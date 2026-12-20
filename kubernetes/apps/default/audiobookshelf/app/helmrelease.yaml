@@ -21,6 +21,22 @@ spec:
       audiobookshelf:
         annotations:
           reloader.stakater.com/auto: "true"
+        initContainers:
+          # v3 serves the React client with `next start`, which rewrites the
+          # base-path placeholder inside client-react/.next on every start
+          # (upstream chmods that dir a+rwX in the image for this reason).
+          # The rootfs is read-only, so seed .next into a writable emptyDir.
+          seed-client:
+            image:
+              repository: ghcr.io/advplyr/audiobookshelf
+              tag: 3.0.0
+            command: ["sh", "-c"]
+            args:
+              - cp -a /app/client-react/.next/. /work/client-react/.next/
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
         containers:
           app:
             image:
@@ -89,3 +105,11 @@ spec:
                 subPath: logs
               - path: /tmp
                 subPath: tmp
+      client:
+        type: emptyDir
+        advancedMounts:
+          audiobookshelf:
+            seed-client:
+              - path: /work/client-react/.next
+            app:
+              - path: /app/client-react/.next
