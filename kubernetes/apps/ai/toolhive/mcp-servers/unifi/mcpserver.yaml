@@ -55,6 +55,12 @@ spec:
           emptyDir: {}
       containers:
         - name: mcp
+          resources:
+            requests:
+              cpu: 10m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -68,9 +74,10 @@ spec:
   proxyPort: 8080
   resources:
     requests:
-      cpu: 10m
+      cpu: 100m
       memory: 128Mi
     limits:
+      cpu: 500m
       memory: 512Mi
   secrets:
     - name: unifi-secret
