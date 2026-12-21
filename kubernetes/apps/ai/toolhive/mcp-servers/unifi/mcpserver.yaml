@@ -1,0 +1,78 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.bjw-s.dev/toolhive.stacklok.dev/mcpserver_v1beta1.json
+apiVersion: toolhive.stacklok.dev/v1beta1
+kind: MCPServer
+metadata:
+  name: unifi
+spec:
+  env:
+    - name: UNIFI_HOST
+      value: "192.168.1.1"
+    # HTTP transport (endpoint /mcp on mcpPort); stdio would force the operator
+    # into a separate server pod, and the gateway speaks streamable-http anyway.
+    - name: UNIFI_MCP_HTTP_ENABLED
+      value: "true"
+    - name: UNIFI_MCP_HOST
+      value: "0.0.0.0"
+    - name: UNIFI_MCP_PORT
+      value: "3000"
+    # The toolhive proxy's Host header is not predictable (pod IP / headless
+    # service), so pinning UNIFI_MCP_ALLOWED_HOSTS would be guesswork. The
+    # server has no HTTPRoute and is only reachable through the aggregated
+    # gateway, so the DNS-rebinding check buys nothing here.
+    - name: UNIFI_MCP_ENABLE_DNS_REBINDING_PROTECTION
+      value: "false"
+    # Phase 1: API key only -> inventory reads plus the explicit Integration API
+    # tools. Websocket events, POST-backed stats, full client details and the
+    # legacy mutations additionally need UNIFI_USERNAME/UNIFI_PASSWORD.
+    - name: UNIFI_NETWORK_READ_ONLY
+      value: "true"
+    # readOnlyRootFilesystem: the server wants a writable HOME/TMPDIR.
+    - name: HOME
+      value: /tmp
+    - name: TMPDIR
+      value: /tmp
+  groupRef:
+    name: mcp-tools
+  image: ghcr.io/sirkirby/unifi-network-mcp:0.60.3@sha256:b5b87767a6318e477ea98ef501d8efafb3c60163c98ba7a00a6785dcdc506967
+  mcpPort: 3000
+  # Talks to the controller on the LAN (and resolves its hostname).
+  permissionProfile:
+    type: builtin
+    name: network
+  podTemplateSpec:
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: tmp
+          emptyDir: {}
+      containers:
+        - name: mcp
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+  proxyMode: streamable-http
+  proxyPort: 8080
+  resources:
+    requests:
+      cpu: 10m
+      memory: 128Mi
+    limits:
+      memory: 512Mi
+  secrets:
+    - name: unifi-secret
+      key: UNIFI_API_KEY
+  transport: streamable-http

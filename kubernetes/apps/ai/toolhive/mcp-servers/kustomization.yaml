@@ -8,3 +8,4 @@ resources:
   - ./kubesearch
   - ./talos-mcp
   - ./flux-mcp
+  - ./unifi
