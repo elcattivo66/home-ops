@@ -135,6 +135,10 @@ spec:
           server:
             app:
               - path: /cache
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
       cache:
         type: emptyDir
         advancedMounts:
