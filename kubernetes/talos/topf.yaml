@@ -3,7 +3,7 @@ clusterName: main
 clusterEndpoint: https://k8s.internal:6443
 # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
 kubernetesVersion: v1.37.4
-talosVersion: v1.14.9
+talosVersion: v1.15.0
 secretsPath: secrets.sops.yaml
 nodes:
   - host: nuc11.internal
