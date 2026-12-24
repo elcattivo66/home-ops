@@ -43,7 +43,7 @@ spec:
           app:
             image:
               repository: ghcr.io/silo-server/silo-server
-              tag: build-3560@sha256:6613c5281e5f939033278cee66ce103ea8afd748a1c5f638ac3f2c7ac1845bcf
+              tag: build-3807@sha256:a13b88211e17c8c3a764ff6c9fa4e815505d9fa18ca1f13961f7614a46c432ea
             # Skip the s6 /init entrypoint; this runs the Silo binary directly
             command: ["silo"]
             env:
@@ -61,6 +61,13 @@ spec:
                   secretKeyRef:
                     name: silo-secret
                     key: SECRET_KEY
+              # Backups off: the image ships postgresql-client-18 while the CNPG
+              # cluster runs PostgreSQL 19, so every backup fails with
+              # "pg_dump is older than the database server". That includes the
+              # backup before startup migrations, which fails closed and would
+              # block every upgrade. Database backups come from CNPG/barman.
+              # Re-enable once an image with a PostgreSQL 19 client exists.
+              SILO_BACKUP_ENABLED: "false"
               SILO_METRICS_LISTEN: ":9091"
               SILO_PLUGIN_CACHE_DIR: /tmp/silo-plugins
               SILO_TRUSTED_PROXIES: 10.42.0.0/16
