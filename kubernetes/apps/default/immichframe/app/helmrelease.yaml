@@ -51,7 +51,7 @@ spec:
           app:
             image:
               repository: ghcr.io/immichframe/immichframe
-              tag: v1.0.40.0@sha256:4ffefbc232b8a2e91f7ec5d0de77fe7af768b01b49cc419651a77d0b4ada198c
+              tag: v1.0.41.0@sha256:34cd105eb68d5859bdfd5b00cd01a0c95d0577ed7cb50e1e5049ad466df762a8
             env:
               TZ: ${TZ}
             probes:
