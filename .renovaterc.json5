@@ -14,6 +14,18 @@
     ":timezone(Europe/Berlin)",
   ],
   "ignorePaths": ["**/*.sops.*", "**/config/**"],
+  "customManagers": [
+    {
+      "description": "Detect flow-style vchord extension pins in Flux postBuild substitutions",
+      "customType": "regex",
+      "managerFilePatterns": ["/.+\\/ks\\.yaml$/"],
+      "matchStrings": [
+        "\\{ name: vchord, version: [\\x22\\x27]?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\\x22\\x27]? \\}"
+      ],
+      "depNameTemplate": "ghcr.io/pgsty/cnpg/vchord",
+      "datasourceTemplate": "docker"
+    }
+  ],
   "packageRules": [
     {
       "description": "Disable digest-only updates for CNPG PostgreSQL images",
@@ -24,6 +36,20 @@
       ],
       "matchUpdateTypes": ["digest"],
       "enabled": false
+    },
+    {
+      "description": "pgsty CNPG image tags append the PostgreSQL major",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/pgsty/cnpg/vchord"],
+      "matchFileNames": ["**/cluster-main.yaml"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<compatibility>\\d+)$"
+    },
+    {
+      "description": "Database extension versions omit the Postgres major suffix of the pgsty tags",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/pgsty/cnpg/vchord"],
+      "matchFileNames": ["**/ks.yaml"],
+      "extractVersion": "^(?<version>\\d+\\.\\d+\\.\\d+)(?:-\\d+)?$"
     }
   ]
 }

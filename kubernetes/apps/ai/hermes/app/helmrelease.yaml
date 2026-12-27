@@ -62,7 +62,7 @@ spec:
           app:
             image:
               repository: docker.io/nousresearch/hermes-agent
-              tag: v1.0.5@sha256:26b503759c276c8cfee55026e47d3153226f9c82ee6d5eec9c6be4ec4e79588a
+              tag: v1.1.1@sha256:ddd4943cdf27b97202d3d045490bc4413cddfffd7d91ba7b04f06964b977ec6f
             args: ["gateway", "run"]
             env:
               TZ: ${TZ}
@@ -70,7 +70,6 @@ spec:
               API_SERVER_HOST: 0.0.0.0
               API_SERVER_PORT: &port 8642
               API_SERVER_CORS_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
-              HERMES_DASHBOARD: "1"
               HERMES_HOME: /opt/data
               HOME: /opt/data
               MEMINI_BASE_URL: http://memini.ai.svc.cluster.local:8080
@@ -84,10 +83,23 @@ spec:
               # readable (existing sibling namespaces are otherwise isolated).
               MEMINI_NAMESPACE: data
               MEMINI_HOME: home-ops
+              # Recall shaping (read by the plugin from the env; plugin defaults
+              # are limit 3, no score floor, uncapped tokens).
+              # No score floor on purpose: measured against this store, a
+              # topically unrelated query scores 0.62-0.89 while a real match
+              # scores ~0.70, so a floor would drop good hits, not bad ones.
+              MEMINI_RECALL_LIMIT: "3"
+              MEMINI_INJECT_RECALL_MAX_TOK: "1200"
+              MEMINI_INJECT_LABELS: tier,confidence,age
+              # Capture: most of the store is raw turn dumps (p50 ~2.2k chars).
+              # Trim the assistant side (server default ~3000) so store growth
+              # stays reviewable.
+              MEMINI_CAPTURE_ASSISTANT_MAX_CHARS: "600"
               SEARXNG_URL: http://searxng.ai.svc.cluster.local:8080
               TERM: xterm-256color
               HERMES_DASHBOARD_OIDC_ISSUER: https://authelia.${SECRET_DOMAIN}
               HERMES_DASHBOARD_OIDC_CLIENT_ID: hermes
+              HERMES_DASHBOARD_OIDC_SCOPES: "openid profile email offline_access"
               HERMES_DASHBOARD_PUBLIC_URL: https://hermes.${SECRET_DOMAIN}
             envFrom:
               - secretRef:

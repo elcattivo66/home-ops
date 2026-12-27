@@ -5,7 +5,7 @@
       "description": "SearXNG tags are calver + commit sha and the image is released very frequently; limit updates to one PR per week",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/searxng/searxng"],
-      "schedule": ["weekly"]
+      "schedule": ["* 0-3 * * 1"]
     },
     {
       "description": "Silo publishes ordered build-<n> tags instead of semver; the docker versioning treats them as unversioned, so map the tag onto a numeric major",

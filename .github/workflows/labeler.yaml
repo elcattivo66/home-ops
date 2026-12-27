@@ -4,7 +4,10 @@ name: Labeler
 
 on:
   workflow_dispatch:
-  pull_request_target:
+  # pull_request_target is blocked by GitHub's default event policy in public repos
+  # (enforced 2026-12-02). The job only acts on same-repo PRs (if: head.repo.full_name ==
+  # github.repository) and labels via an app token, not GITHUB_TOKEN, so pull_request is equivalent here.
+  pull_request:
     branches: ["main"]
 
 jobs:
@@ -14,7 +17,7 @@ jobs:
     if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
       - name: Generate Token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         id: app-token
         with:
           app-id: "${{ secrets.BOT_APP_ID }}"
