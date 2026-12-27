@@ -2,7 +2,7 @@
 machine:
   kubelet:
     # kept in sync with the Kubernetes version by Renovate (see .renovate/overrides.json5)
-    image: ghcr.io/siderolabs/kubelet:v1.37.4
+    image: ghcr.io/siderolabs/kubelet:v1.38.0
     extraMounts:
       - destination: /var/openebs/local
         type: bind
