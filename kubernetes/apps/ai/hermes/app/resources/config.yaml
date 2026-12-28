@@ -3,9 +3,9 @@ custom_providers:
     base_url: http://litellm.ai.svc.cluster.local:4000/v1
     key_env: LITELLM_API_KEY
     models:
-      opencode-go/minimax-m3:
+      opencode-go/minimax-m3.1-flash:
         context_length: 1000000
-      opencode-go/glm-5.2:
+      opencode-go/glm-5.3-flash:
         context_length: 1000000
       opencode-go/deepseek-v4.1-flash:
         context_length: 1000000
@@ -15,7 +15,7 @@ custom_providers:
         context_length: 1000000
       opencode-go/mimo-v2.6-pro:
         context_length: 1048576
-      opencode-go/mistral-5-flash:
+      opencode-go/hy4-flash:
         context_length: 1048576
       opencode-go/gpt-6-luna:
         context_length: 1050000
@@ -37,10 +37,10 @@ model_aliases:
     model: opencode-go/qwen3.7-plus
     provider: custom:kubernetes
   minimax:
-    model: opencode-go/minimax-m3
+    model: opencode-go/minimax-m3.1-flash
     provider: custom:kubernetes
   glm:
-    model: opencode-go/glm-5.2
+    model: opencode-go/glm-5.3-flash
     provider: custom:kubernetes
   deepseek-v4.1-flash:
     model: opencode-go/deepseek-v4.1-flash
@@ -51,8 +51,8 @@ model_aliases:
   luna:
     model: opencode-go/gpt-6-luna
     provider: custom:kubernetes
-  mistral:
-    model: opencode-go/mistral-5-flash
+  hy:
+    model: opencode-go/hy4-flash
     provider: custom:kubernetes
   qwen-flash:
     model: opencode-go/qwen3.8-flash
@@ -73,7 +73,7 @@ fallback_providers:
   - provider: custom:kubernetes
     model: opencode-go/deepseek-v4.1-flash
   - provider: custom:kubernetes
-    model: opencode-go/glm-5.2
+    model: opencode-go/glm-5.3-flash
   - provider: custom:kubernetes
     model: gemini-flash
   - provider: custom:kubernetes
@@ -83,20 +83,20 @@ fallback_providers:
 auxiliary:
   approval:
     provider: custom:kubernetes
-    model: opencode-go/minimax-m3
+    model: opencode-go/minimax-m3.1-flash
     timeout: 60
   compression:
     provider: custom:kubernetes
     model: opencode-go/deepseek-v4.1-flash
   web_extract:
     provider: custom:kubernetes
-    model: opencode-go/minimax-m3
+    model: opencode-go/minimax-m3.1-flash
   session_search:
     provider: custom:kubernetes
     model: opencode-go/deepseek-v4.1-flash
   vision:
     provider: custom:kubernetes
-    model: opencode-go/minimax-m3
+    model: opencode-go/minimax-m3.1-flash
   goal_judge:
     provider: custom:kubernetes
     model: opencode-go/deepseek-v4.1-flash
@@ -203,14 +203,14 @@ moa:
       enabled: true
       reference_models:
         - provider: custom:kubernetes
-          model: opencode-go/minimax-m3
+          model: opencode-go/minimax-m3.1-flash
         - provider: custom:kubernetes
-          model: opencode-go/glm-5.2
+          model: opencode-go/glm-5.3-flash
         - provider: custom:kubernetes
           model: opencode-go/mimo-v2.6-pro
       aggregator:
         provider: custom:kubernetes
-        model: opencode-go/minimax-m3
+        model: opencode-go/minimax-m3.1-flash
       reference_temperature: 0.6
       aggregator_temperature: 0.4
       max_tokens: 8192
