@@ -211,8 +211,12 @@ model_list:
   # ~0.13x on this node, with comparable German accuracy (FLEURS-de 5.2% vs 4.5% WER).
   - model_name: stt-parakeet
     litellm_params:
-      model: openai/istupakov/parakeet-tdt-0.6b-v3-onnx
-      api_base: http://speaches.ai.svc.cluster.local:8000/v1
+      # hosted_vllm (not openai): LiteLLM's OpenAI transcription transport forces
+      # response_format=verbose_json for duration/cost tracking, which speaches'
+      # Parakeet executor rejects (text/json only). hosted_vllm sends no
+      # response_format, so speaches defaults to json.
+      model: hosted_vllm/istupakov/parakeet-tdt-0.6b-v3-onnx
+      api_base: http://speaches.ai.svc.cluster.local:8000
       api_key: speaches
     model_info:
       mode: audio_transcription
