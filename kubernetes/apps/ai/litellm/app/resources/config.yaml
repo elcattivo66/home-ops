@@ -207,6 +207,16 @@ model_list:
     model_info:
       mode: audio_transcription
 
+  # Local text-to-speech (speaches, Piper Thorsten high, German). Piper ignores the
+  # voice name, but the OpenAI speech schema requires it.
+  - model_name: tts-thorsten-high
+    litellm_params:
+      model: openai/speaches-ai/piper-de_DE-thorsten-high
+      api_base: http://speaches.ai.svc.cluster.local:8000/v1
+      api_key: speaches
+    model_info:
+      mode: audio_speech
+
 general_settings:
   health_check_endpoint: /v1/health
 
