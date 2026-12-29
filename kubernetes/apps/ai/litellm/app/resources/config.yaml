@@ -216,7 +216,8 @@ model_list:
       # Parakeet executor rejects (text/json only). hosted_vllm sends no
       # response_format, so speaches defaults to json.
       model: hosted_vllm/istupakov/parakeet-tdt-0.6b-v3-onnx
-      api_base: http://speaches.ai.svc.cluster.local:8000
+      # OpenAI SDK transport appends /audio/transcriptions to this base URL, so /v1 is required.
+      api_base: http://speaches.ai.svc.cluster.local:8000/v1
       api_key: speaches
     model_info:
       mode: audio_transcription
