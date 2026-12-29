@@ -31,7 +31,7 @@ spec:
               HF_HUB_DISABLE_TELEMETRY: "1"
               HF_HUB_DISABLE_XET: "1"
               LOG_LEVEL: info
-              PRELOAD_MODELS: '["deepdml/faster-whisper-large-v3-turbo-ct2"]'
+              PRELOAD_MODELS: '["istupakov/parakeet-tdt-0.6b-v3-onnx"]'
               STT_MODEL_TTL: "-1"
               TZ: ${TZ}
               WHISPER__COMPUTE_TYPE: int8

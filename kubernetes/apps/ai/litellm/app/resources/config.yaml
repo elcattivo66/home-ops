@@ -207,6 +207,16 @@ model_list:
     model_info:
       mode: audio_transcription
 
+  # Parakeet TDT 0.6B v3 on CPU: non-autoregressive, ~4x realtime vs whisper turbo's
+  # ~0.13x on this node, with comparable German accuracy (FLEURS-de 5.2% vs 4.5% WER).
+  - model_name: stt-parakeet
+    litellm_params:
+      model: openai/istupakov/parakeet-tdt-0.6b-v3-onnx
+      api_base: http://speaches.ai.svc.cluster.local:8000/v1
+      api_key: speaches
+    model_info:
+      mode: audio_transcription
+
   # Local text-to-speech (speaches, Piper Thorsten high, German). Piper ignores the
   # voice name, but the OpenAI speech schema requires it.
   - model_name: tts-thorsten-high
