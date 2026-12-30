@@ -8,10 +8,9 @@
       "schedule": ["* 0-3 * * 1"]
     },
     {
-      "description": "Silo publishes ordered build-<n> tags instead of semver; the docker versioning treats them as unversioned, so map the tag onto a numeric major",
+      "description": "Silo publishes semver release tags (0.24.x) since v0.24.0; keep the image pinned to the release tag plus index digest",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/silo-server/silo-server"],
-      "versioning": "regex:^build-(?<major>\\d+)$",
       "pinDigests": true
     },
   ]
