@@ -1,0 +1,103 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app phonon
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: phonon
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    controllers:
+      phonon:
+        strategy: Recreate
+        containers:
+          app:
+            image:
+              repository: ghcr.io/gradium-ai/ptts-openai-server
+              tag: 0.10.2@sha256:8231c35fb78e633c7a65a067fcbc041ff27a634c08463784f81255ad6d3b967d
+            env:
+              HF_HUB_DISABLE_TELEMETRY: "1"
+              HF_HUB_DISABLE_XET: "1"
+              PTTS_CONDITION: duration_delta=0.3
+              PTTS_LANG: de
+              PTTS_MODEL: hf://gradium/phonon-40m-de@4af226d8b0db2edc9d192378e044afa60a0477fb
+              PTTS_QUANT: q8
+              PTTS_VOICE: Josefine
+              PTTS_WYOMING_ADDR: 0.0.0.0:10200
+              TZ: ${TZ}
+            envFrom:
+              - secretRef:
+                  name: phonon-secret
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: &httpPort 8880
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: *httpPort
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: *httpPort
+                  failureThreshold: 90
+                  periodSeconds: 10
+            resources:
+              requests:
+                cpu: 500m
+                memory: 1Gi
+              limits:
+                memory: 4Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 1000
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+    persistence:
+      cache:
+        existingClaim: phonon-cache
+        globalMounts:
+          - path: /home/phonon/.cache/huggingface
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
+    service:
+      app:
+        ports:
+          http:
+            port: *httpPort
+          wyoming:
+            port: 10200
