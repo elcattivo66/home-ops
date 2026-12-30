@@ -12,8 +12,6 @@ spec:
   components:
     - ../../../../components/kopiur/backup
   dependsOn:
-    - name: external-secrets-stores
-      namespace: external-secrets
     - name: rook-ceph-cluster
       namespace: rook-ceph
     - name: searxng
