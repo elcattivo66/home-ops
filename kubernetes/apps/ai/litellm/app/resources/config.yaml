@@ -222,6 +222,14 @@ model_list:
     model_info:
       mode: audio_transcription
 
+  # Cloud speech-to-text via Groq (Whisper large-v3-turbo). Uses the existing GROQ_API_KEY.
+  - model_name: stt-groq
+    litellm_params:
+      model: groq/whisper-large-v3-turbo
+      api_key: os.environ/GROQ_API_KEY
+    model_info:
+      mode: audio_transcription
+
   # Local text-to-speech (speaches, Piper Thorsten high, German). Piper ignores the
   # voice name, but the OpenAI speech schema requires it.
   - model_name: tts-thorsten-high
