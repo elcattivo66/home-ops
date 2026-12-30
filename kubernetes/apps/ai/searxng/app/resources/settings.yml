@@ -23,10 +23,14 @@ search:
 engines:
   - name: bing
     disabled: false
+  - name: duckduckgo
+    disabled: true
   - name: google
-    disabled: false
+    disabled: true
+  - name: google cse
+    disabled: true
   - name: qwant
-    disabled: false
+    disabled: true
   - name: yahoo
     disabled: false
 
