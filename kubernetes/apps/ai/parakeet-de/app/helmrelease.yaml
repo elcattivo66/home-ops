@@ -29,7 +29,7 @@ spec:
               - --uri
               - tcp://*:10300
               - --model-multilingual
-              - OpenVoiceOS-Model-Exports/primeline-parakeet-onnx
+              - Buttermilk03/parakeet-primeline-onnx
               - --quantization
               - int8
               - --model-dir
