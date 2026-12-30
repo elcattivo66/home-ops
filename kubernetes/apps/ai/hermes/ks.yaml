@@ -18,6 +18,7 @@ spec:
       namespace: rook-ceph
     - name: searxng
       namespace: ai
+  wait: false
   path: ./kubernetes/apps/ai/hermes/app
   prune: true
   sourceRef:
