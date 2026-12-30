@@ -12,6 +12,7 @@ resources:
   - ./litellm/ks.yaml
   - ./llmkube/ks.yaml
   - ./memini/ks.yaml
+  - ./mira/ks.yaml
   - ./open-webui/ks.yaml
   - ./parakeet-de/ks.yaml
   - ./phonon/ks.yaml

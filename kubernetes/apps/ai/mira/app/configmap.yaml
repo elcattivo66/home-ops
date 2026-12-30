@@ -1,0 +1,10 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mira-defaults
+data:
+  mira.yaml: |
+    server:
+      listen: "0.0.0.0:8787"
+      announce: false

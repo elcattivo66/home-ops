@@ -1,0 +1,130 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app mira
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: mira
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    controllers:
+      mira:
+        strategy: Recreate
+        initContainers:
+          init-config:
+            image:
+              repository: docker.io/library/alpine
+              tag: "3.25"
+            command:
+              - /bin/sh
+              - -c
+            args:
+              - |
+                mkdir -p /mnt/config /mnt/data
+                if [ ! -f /mnt/config/mira.yaml ]; then
+                  cp /defaults/mira.yaml /mnt/config/mira.yaml
+                fi
+                chown -R 65532:65532 /mnt/config /mnt/data
+            securityContext:
+              runAsNonRoot: false
+              runAsUser: 0
+        containers:
+          app:
+            image:
+              repository: ghcr.io/miraassist/mira
+              tag: 0.58.0@sha256:5798ac3aa3c2d6656695af24a4e20deaa188bd8761a241bb34cf60484fa12943
+            env:
+              HOME: /tmp
+              TZ: ${TZ}
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /v1/health
+                    port: &port 8787
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /v1/health
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 5
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /v1/health
+                    port: *port
+                  failureThreshold: 30
+                  periodSeconds: 10
+            resources:
+              requests:
+                cpu: 50m
+                memory: 128Mi
+              limits:
+                memory: 1Gi
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: ["ALL"]
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 65532
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 65532
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+    persistence:
+      config:
+        existingClaim: mira
+        advancedMounts:
+          mira:
+            app:
+              - path: /etc/mira
+                subPath: config
+            init-config:
+              - path: /mnt
+      data:
+        existingClaim: mira
+        advancedMounts:
+          mira:
+            app:
+              - path: /var/lib/mira
+                subPath: data
+      defaults:
+        type: configMap
+        name: mira-defaults
+        advancedMounts:
+          mira:
+            init-config:
+              - path: /defaults
+                readOnly: true
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
+    service:
+      app:
+        ports:
+          http:
+            port: *port
