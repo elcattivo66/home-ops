@@ -219,6 +219,15 @@ model_list:
     model_info:
       mode: audio_transcription
 
+  # Local Qwen3-ASR 0.6B on Intel iGPU (llama.cpp Vulkan via LLMKube).
+  - model_name: stt-qwen3-asr
+    litellm_params:
+      model: hosted_vllm/qwen3-asr-0.6b
+      api_base: http://qwen3-asr-0-6b.ai.svc.cluster.local:8080/v1
+      api_key: unused
+    model_info:
+      mode: audio_transcription
+
 general_settings:
   health_check_endpoint: /v1/health
 
