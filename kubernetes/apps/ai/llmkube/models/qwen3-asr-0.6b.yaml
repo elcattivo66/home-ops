@@ -36,7 +36,6 @@ spec:
     - --alias
     - qwen3-asr-0.6b
     - --metrics
-    - --no-mmap
   image: ghcr.io/ggml-org/llama.cpp:server-vulkan-b13810@sha256:d2fc2f189752a4d8c6f3d2d83dc5ba0f951763e4b5abcdaa390bb8158d39725d
   modelRef: qwen3-asr-0.6b
   nodeSelector:
