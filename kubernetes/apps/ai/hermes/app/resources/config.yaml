@@ -181,6 +181,14 @@ webapp:
 platform_toolsets:
   cli:
     - hermes-cli
+  a2a:
+    - web
+    - no_mcp
+
+gateway:
+  platforms:
+    a2a:
+      enabled: true
 
 agent:
   max_turns: 90
