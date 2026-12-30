@@ -104,7 +104,8 @@ spec:
               A2A_HOST: 0.0.0.0
               A2A_PORT: "9900"
               A2A_AGENT_NAME: Hermes
-              A2A_PUBLIC_URL: http://hermes.ai.svc.cluster.local:9900
+              A2A_ADVERTISED_TOOLSETS: web
+              A2A_PUBLIC_URL: http://hermes-app.ai.svc.cluster.local:9900
               A2A_TRUSTED_PEERS: mira
               A2A_REPLY_TIMEOUT: "1800"
             envFrom:
