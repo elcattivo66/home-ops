@@ -17,5 +17,4 @@ resources:
   - ./parakeet-de/ks.yaml
   - ./phonon/ks.yaml
   - ./searxng/ks.yaml
-  - ./speaches/ks.yaml
   - ./toolhive/ks.yaml

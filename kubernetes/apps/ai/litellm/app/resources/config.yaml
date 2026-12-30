@@ -196,21 +196,6 @@ model_list:
       extra_headers:
         x-opencode-session: litellm-hy4-flash
 
-  # Parakeet TDT 0.6B v3 on CPU: non-autoregressive, ~4x realtime, good German
-  # accuracy (FLEURS-de 5.2% WER).
-  - model_name: stt-parakeet
-    litellm_params:
-      # hosted_vllm (not openai): LiteLLM's OpenAI transcription transport forces
-      # response_format=verbose_json for duration/cost tracking, which speaches'
-      # Parakeet executor rejects (text/json only). hosted_vllm sends no
-      # response_format, so speaches defaults to json.
-      model: hosted_vllm/istupakov/parakeet-tdt-0.6b-v3-onnx
-      # OpenAI SDK transport appends /audio/transcriptions to this base URL, so /v1 is required.
-      api_base: http://speaches.ai.svc.cluster.local:8000/v1
-      api_key: speaches
-    model_info:
-      mode: audio_transcription
-
   # Cloud speech-to-text via Groq (Whisper large-v3-turbo). Uses the existing GROQ_API_KEY.
   - model_name: stt-groq
     litellm_params:
