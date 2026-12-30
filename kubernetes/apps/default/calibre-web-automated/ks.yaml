@@ -14,6 +14,8 @@ spec:
     - ../../../../components/zeroscaler
     - ../../../../components/kopiur/backup
   dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
     - name: rook-ceph-cluster
       namespace: rook-ceph
   path: ./kubernetes/apps/default/calibre-web-automated/app

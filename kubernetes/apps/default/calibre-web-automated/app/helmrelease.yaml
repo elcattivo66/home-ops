@@ -32,8 +32,8 @@ spec:
               HARDCOVER_TOKEN:
                 valueFrom:
                   secretKeyRef:
-                    name: bookboss-secret
-                    key: BOOKBOSS__METADATA__HARDCOVER_API_TOKEN
+                    name: calibre-web-automated-secret
+                    key: HARDCOVER_API_TOKEN
               TZ: ${TZ}
               PUID: 1000
               PGID: 1000
