@@ -20,6 +20,16 @@ search:
     - html
     - json
 
+engines:
+  - name: bing
+    disabled: false
+  - name: google
+    disabled: false
+  - name: qwant
+    disabled: false
+  - name: yahoo
+    disabled: false
+
 general:
   instance_name: LDS Search
 
