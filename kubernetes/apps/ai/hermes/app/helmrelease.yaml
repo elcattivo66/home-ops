@@ -167,6 +167,14 @@ spec:
         existingClaim: hermes
         globalMounts:
           - path: /opt/data
+      a2a-protocol:
+        type: configMap
+        name: hermes-configmap
+        defaultMode: 0644
+        globalMounts:
+          - path: /opt/hermes/plugins/platforms/a2a/protocol.py
+            subPath: protocol.py
+            readOnly: true
       config:
         type: configMap
         name: hermes-configmap

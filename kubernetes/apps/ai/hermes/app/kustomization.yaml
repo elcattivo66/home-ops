@@ -9,6 +9,7 @@ configMapGenerator:
   - name: hermes-configmap
     files:
       - config.yaml=./resources/config.yaml
+      - protocol.py=./resources/protocol.py
 generatorOptions:
   disableNameSuffixHash: true
   annotations:
