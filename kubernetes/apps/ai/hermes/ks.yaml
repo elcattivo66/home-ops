@@ -11,7 +11,13 @@ spec:
       app.kubernetes.io/name: *appname
   components:
     - ../../../../components/kopiur/backup
-  wait: false
+  dependsOn:
+    - name: external-secrets-stores
+      namespace: external-secrets
+    - name: rook-ceph-cluster
+      namespace: rook-ceph
+    - name: searxng
+      namespace: ai
   path: ./kubernetes/apps/ai/hermes/app
   prune: true
   sourceRef:
