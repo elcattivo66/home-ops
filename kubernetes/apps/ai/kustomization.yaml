@@ -13,6 +13,7 @@ resources:
   - ./llmkube/ks.yaml
   - ./memini/ks.yaml
   - ./open-webui/ks.yaml
+  - ./parakeet-de/ks.yaml
   - ./phonon/ks.yaml
   - ./searxng/ks.yaml
   - ./speaches/ks.yaml
