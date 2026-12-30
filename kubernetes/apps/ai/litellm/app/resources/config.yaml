@@ -196,19 +196,8 @@ model_list:
       extra_headers:
         x-opencode-session: litellm-hy4-flash
 
-  # Local speech-to-text (speaches, faster-whisper on CPU, multilingual de+en). The alias
-  # deliberately avoids the Groq model names: Hermes rewrites `whisper-large-v3*` to whisper-1
-  # on its OpenAI path.
-  - model_name: stt-whisper-turbo
-    litellm_params:
-      model: openai/deepdml/faster-whisper-large-v3-turbo-ct2
-      api_base: http://speaches.ai.svc.cluster.local:8000/v1
-      api_key: speaches
-    model_info:
-      mode: audio_transcription
-
-  # Parakeet TDT 0.6B v3 on CPU: non-autoregressive, ~4x realtime vs whisper turbo's
-  # ~0.13x on this node, with comparable German accuracy (FLEURS-de 5.2% vs 4.5% WER).
+  # Parakeet TDT 0.6B v3 on CPU: non-autoregressive, ~4x realtime, good German
+  # accuracy (FLEURS-de 5.2% WER).
   - model_name: stt-parakeet
     litellm_params:
       # hosted_vllm (not openai): LiteLLM's OpenAI transcription transport forces
@@ -229,16 +218,6 @@ model_list:
       api_key: os.environ/GROQ_API_KEY
     model_info:
       mode: audio_transcription
-
-  # Local text-to-speech (speaches, Piper Thorsten high, German). Piper ignores the
-  # voice name, but the OpenAI speech schema requires it.
-  - model_name: tts-thorsten-high
-    litellm_params:
-      model: openai/speaches-ai/piper-de_DE-thorsten-high
-      api_base: http://speaches.ai.svc.cluster.local:8000/v1
-      api_key: speaches
-    model_info:
-      mode: audio_speech
 
 general_settings:
   health_check_endpoint: /v1/health
