@@ -256,6 +256,33 @@ model_list:
       extra_headers:
         x-opencode-session: litellm-mira-voice-deepseek
 
+  # Same DeepSeek voice route with reasoning_effort low. Needs a different
+  # provider prefix: LiteLLM's opencode_go chat config drops reasoning_effort
+  # (see above), while the native deepseek provider lists it in
+  # get_supported_openai_params and sends reasoning_effort=low plus
+  # thinking={type:enabled} on the OpenAI-compatible wire. api_base points at
+  # the OpenCode Go OpenAI endpoint (ensure_api_route appends
+  # /chat/completions). The router fallback covers a rejected wire field.
+  - model_name: mira-voice-deepseek-low
+    model_info:
+      mode: chat
+      max_input_tokens: 1000000
+      max_output_tokens: 384000
+      supports_function_calling: true
+      supports_prompt_caching: true
+      supports_vision: true
+    litellm_params:
+      model: deepseek/deepseek-v4.1-flash
+      api_base: https://opencode.ai/inference/go/openai/v1
+      api_key: os.environ/OPENCODE_GO_API_KEY
+      max_tokens: 250
+      timeout: 8
+      num_retries: 1
+      drop_params: true
+      reasoning_effort: low
+      extra_headers:
+        x-opencode-session: litellm-mira-voice-deepseek-low
+
   # Cloud speech-to-text via Groq (Whisper large-v3-turbo). Uses the existing GROQ_API_KEY.
   - model_name: stt-groq
     litellm_params:
@@ -294,6 +321,7 @@ router_settings:
   # Voice answers need a second model instead of retries on a stalled route.
   fallbacks:
     - mira-voice-haiku: ["mira-voice-deepseek"]
+    - mira-voice-deepseek-low: ["mira-voice-deepseek"]
 
 litellm_settings:
   success_callback: ["prometheus"]
