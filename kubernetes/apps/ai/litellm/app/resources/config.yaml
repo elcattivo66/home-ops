@@ -218,6 +218,12 @@ model_list:
       timeout: 8
       num_retries: 1
       drop_params: true
+      # Mira sends the llama.cpp-style `cache_prompt` field, which the Go
+      # OpenAI wire tolerates but the Anthropic wire rejects with
+      # "cache_prompt: Extra inputs are not permitted" (seen 2026-12-31,
+      # every voice call fell back to deepseek). Strip it for this route.
+      additional_drop_params:
+        - cache_prompt
       # Haiku 5.5 thinks by default (catalog: default effort medium,
       # toggle true); without disabling it the thinking budget eats the
       # 250 output tokens. LiteLLM drops reasoning_effort for this model
@@ -243,10 +249,10 @@ model_list:
       timeout: 8
       num_retries: 1
       drop_params: true
-      # Chat-completions wire: extra_body bypasses LiteLLM's param
-      # filtering so reasoning_effort reaches the gateway unfiltered.
-      extra_body:
-        reasoning_effort: low
+      # No reasoning_effort here: LiteLLM 1.110.4 drops reasoning_effort for
+      # opencode_go chat models (its provider config does not list the param,
+      # and extra_body is filtered the same way), so the fallback runs at the
+      # gateway's default effort.
       extra_headers:
         x-opencode-session: litellm-mira-voice-deepseek
 
