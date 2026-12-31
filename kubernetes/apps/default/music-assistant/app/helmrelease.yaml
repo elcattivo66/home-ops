@@ -38,7 +38,7 @@ spec:
               allowPrivilegeEscalation: false
               runAsNonRoot: false
               runAsUser: 0
-              capabilities: { drop: ["ALL"], add: ["NET_ADMIN"] }
+              capabilities: { drop: ["ALL"], add: ["NET_ADMIN", "CHOWN", "DAC_OVERRIDE", "FOWNER"] }
         containers:
           app:
             image:
