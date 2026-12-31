@@ -213,6 +213,15 @@ model_list:
     model_info:
       mode: audio_transcription
 
+  # Local Qwen3-ASR 1.7B on Intel iGPU (comparison with the 0.6B model).
+  - model_name: stt-qwen3-asr-1.7b
+    litellm_params:
+      model: hosted_vllm/qwen3-asr-1.7b
+      api_base: http://qwen3-asr-1-7b.ai.svc.cluster.local:8080/v1
+      api_key: unused
+    model_info:
+      mode: audio_transcription
+
 general_settings:
   health_check_endpoint: /v1/health
 
