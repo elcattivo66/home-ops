@@ -42,7 +42,7 @@ spec:
           app:
             image:
               repository: ghcr.io/miraassist/mira
-              tag: 0.58.0@sha256:5798ac3aa3c2d6656695af24a4e20deaa188bd8761a241bb34cf60484fa12943
+              tag: 0.59.0@sha256:c82b3aa7f7c0199e4c62cd6d3972f99872c12cffbac8d88bf0c6c03de71cdea4
             env:
               HOME: /tmp
               TZ: ${TZ}
