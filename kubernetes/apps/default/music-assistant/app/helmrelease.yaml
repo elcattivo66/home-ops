@@ -17,6 +17,28 @@ spec:
       music-assistant:
         annotations:
           reloader.stakater.com/auto: "true"
+        initContainers:
+          iot-route:
+            image:
+              repository: docker.io/library/alpine
+              tag: "3.25"
+            command:
+              - sh
+              - -c
+              - |
+                set -euo pipefail
+                apk add --no-cache iproute2 >/dev/null
+                # The multus-iot NAD uses the sbr CNI plugin, so the net1 subnet route
+                # lives only in a source-based table. cliairplay's PTP sockets bind
+                # INADDR_ANY, so unicast PTP to the Sonos would leave via eth0 with the
+                # pod IP and the speaker rejects the clock. Put the subnet in the main
+                # table so the kernel picks net1 / 192.168.30.252 as the source.
+                ip route replace 192.168.30.0/24 dev net1
+            securityContext:
+              allowPrivilegeEscalation: false
+              runAsNonRoot: false
+              runAsUser: 0
+              capabilities: { drop: ["ALL"], add: ["NET_ADMIN"] }
         containers:
           app:
             image:
