@@ -16,6 +16,7 @@ resources:
   - ./configarr/ks.yaml
   - ./dispatcharr/ks.yaml
   - ./esphome/ks.yaml
+  - ./ground-control/ks.yaml
   - ./home-assistant/ks.yaml
   - ./immich/ks.yaml
   - ./lldap/ks.yaml
