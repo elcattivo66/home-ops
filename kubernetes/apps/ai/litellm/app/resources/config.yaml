@@ -196,6 +196,60 @@ model_list:
       extra_headers:
         x-opencode-session: litellm-hy4-flash
 
+  # --- Mira voice routes (Assist) ---
+  # Dedicated aliases for the German voice pipeline (Mira): short answers
+  # (max_tokens 250), 8 s timeout, one retry, reasoning off/low.
+  # Both use LiteLLM's built-in opencode_go provider (>= 1.110.4): it picks
+  # the wire from the Go catalog (Haiku -> /inference/go/anthropic/v1,
+  # DeepSeek -> /inference/go/openai/v1) and sends the Go key as Bearer,
+  # so no api_base is needed.
+  - model_name: mira-voice-haiku
+    model_info:
+      mode: chat
+      max_input_tokens: 1000000
+      max_output_tokens: 128000
+      supports_function_calling: true
+      supports_prompt_caching: true
+      supports_vision: true
+    litellm_params:
+      model: opencode_go/claude-haiku-5-5
+      api_key: os.environ/OPENCODE_GO_API_KEY
+      max_tokens: 250
+      timeout: 8
+      num_retries: 1
+      drop_params: true
+      # Haiku 5.5 thinks by default (catalog: default effort medium,
+      # toggle true); without disabling it the thinking budget eats the
+      # 250 output tokens. LiteLLM drops reasoning_effort for this model
+      # (no supports_output_config flag in its model map), so set the
+      # Anthropic thinking switch directly.
+      thinking:
+        type: disabled
+      extra_headers:
+        x-opencode-session: litellm-mira-voice-haiku
+
+  - model_name: mira-voice-deepseek
+    model_info:
+      mode: chat
+      max_input_tokens: 1000000
+      max_output_tokens: 384000
+      supports_function_calling: true
+      supports_prompt_caching: true
+      supports_vision: true
+    litellm_params:
+      model: opencode_go/deepseek-v4.1-flash
+      api_key: os.environ/OPENCODE_GO_API_KEY
+      max_tokens: 250
+      timeout: 8
+      num_retries: 1
+      drop_params: true
+      # Chat-completions wire: extra_body bypasses LiteLLM's param
+      # filtering so reasoning_effort reaches the gateway unfiltered.
+      extra_body:
+        reasoning_effort: low
+      extra_headers:
+        x-opencode-session: litellm-mira-voice-deepseek
+
   # Cloud speech-to-text via Groq (Whisper large-v3-turbo). Uses the existing GROQ_API_KEY.
   - model_name: stt-groq
     litellm_params:
@@ -231,6 +285,9 @@ router_settings:
   redis_port: os.environ/REDIS_PORT
   num_retries: 3
   timeout: 600
+  # Voice answers need a second model instead of retries on a stalled route.
+  fallbacks:
+    - mira-voice-haiku: ["mira-voice-deepseek"]
 
 litellm_settings:
   success_callback: ["prometheus"]
