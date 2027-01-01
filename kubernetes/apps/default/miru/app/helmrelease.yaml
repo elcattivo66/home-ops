@@ -56,7 +56,17 @@ spec:
                     name: miru-secret
                     key: DATABASE_USER
               DB_ENGINE: postgres
+              ENABLE_LIVE_TV: "true"
               LEADER_ELECTION_ENABLED: "true"
+              MEDIA_SERVER_DISPATCHARR_EXTERNAL_URL: https://stream.${SECRET_DOMAIN}
+              MEDIA_SERVER_DISPATCHARR_NAME: Dispatcharr
+              MEDIA_SERVER_DISPATCHARR_TOKEN:
+                valueFrom:
+                  secretKeyRef:
+                    name: miru-secret
+                    key: MEDIA_SERVER_DISPATCHARR_TOKEN
+              MEDIA_SERVER_DISPATCHARR_TYPE: dispatcharr
+              MEDIA_SERVER_DISPATCHARR_URL: http://dispatcharr.default.svc.cluster.local
               MEDIA_SERVER_SILO_NAME: Silo
               MEDIA_SERVER_SILO_TOKEN:
                 valueFrom:
