@@ -47,6 +47,8 @@ spec:
             env:
               TZ: ${TZ}
               LOG_LEVEL: info
+              # numba (via librosa) needs a writable cache dir; the rootfs is read-only
+              NUMBA_CACHE_DIR: /tmp/numba
             probes:
               liveness:
                 enabled: true
