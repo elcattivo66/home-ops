@@ -59,7 +59,9 @@ spec:
                 cpu: 50m
                 memory: 512Mi
               limits:
-                memory: 2Gi
+                # Sonic Analysis hard-gates on >= 4GiB (reads the cgroup limit);
+                # MA recommends 6GB RAM for the CLAP model load.
+                memory: 6Gi
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
